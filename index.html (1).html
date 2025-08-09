@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHALLENGE 2025 - Inter-Church Competition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=Roboto:ital,wght@0,400;1,400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .title-font { font-family: 'Orbitron', monospace; }
+        .verse-font { 
+            font-family: 'Trirong', serif; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.3);
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        .challenge-title {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 4s ease-in-out infinite, pulse 2s ease-in-out infinite alternate, float 6s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.3));
+            transform-origin: center;
+        }
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255,215,0,0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255,215,0,0.8)); }
+        }
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .date-time-box {
+            animation: slideIn 1.5s ease-out, glow-box 3s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+        .date-time-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.3);
+        }
+        .calendar-icon {
+            animation: bounce 2s infinite;
+        }
+        .date-text {
+            animation: fadeInUp 1s ease-out 0.5s both;
+            background: linear-gradient(45deg, #ffffff, #e0e0e0, #ffffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 2s ease-in-out infinite, fadeInUp 1s ease-out 0.5s both;
+        }
+        .time-text {
+            animation: fadeInUp 1s ease-out 0.7s both;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes glow-box {
+            from { box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+            to { box-shadow: 0 0 30px rgba(255,255,255,0.4); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        <script>
+  const eventDate = new Date("2025-12-20T00:00:00").getTime();
+  const countdownEl = document.getElementById("countdown");
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    if (distance < 0) {
+      countdownEl.innerHTML = "Event Started!";
+      clearInterval(timer);
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdownEl.innerHTML = `
+      <span>${days}d</span>
+      <span>${hours}h</span>
+      <span>${minutes}m</span>
+      <span>${seconds}s</span>
+    `;
+  }
+
+  updateCountdown();
+  const timer = setInterval(updateCountdown, 1000);
+</script>
+        .event-card {
+            animation: fadeInScale 1s ease-out;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .event-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            animation: cardPulse 0.6s ease-in-out;
+        }
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        .event-card:hover::before {
+            animation: shimmerEffect 1.5s ease-in-out;
+            opacity: 1;
+        }
+        @keyframes cardPulse {
+            0%, 100% { transform: translateY(-8px) scale(1.02); }
+            50% { transform: translateY(-12px) scale(1.05); }
+        }
+        @keyframes shimmerEffect {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .play-today-card {
+            background: linear-gradient(135deg, rgba(255,215,0,0.95), rgba(218,165,32,0.85), rgba(184,134,11,0.75), rgba(146,64,14,0.65), rgba(133,77,14,0.55));
+            border: 1px solid rgba(255,215,0,0.4);
+            animation: fadeInScale 1s ease-out 0.1s both, floatCard1 4s ease-in-out infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(255,215,0,0.2);
+        }
+        .play-today-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 40px rgba(255,215,0,0.4);
+            animation: fadeInScale 1s ease-out 0.1s both, floatCard1 4s ease-in-out infinite, cardGlow 2s ease-in-out infinite;
+        }
+        @keyframes floatCard1 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(0.5deg); }
+            50% { transform: translateY(-3px) rotate(0deg); }
+            75% { transform: translateY(-7px) rotate(-0.5deg); }
+        }
+        
+        .bible-quiz-card {
+            background: linear-gradient(135deg, rgba(218,165,32,0.95), rgba(184,134,11,0.85), rgba(146,64,14,0.75), rgba(133,77,14,0.65), rgba(92,57,19,0.55));
+            border: 1px solid rgba(218,165,32,0.4);
+            animation: fadeInScale 1s ease-out 0.2s both, floatCard2 4.5s ease-in-out infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(218,165,32,0.2);
+        }
+        .bible-quiz-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 40px rgba(218,165,32,0.4);
+            animation: fadeInScale 1s ease-out 0.2s both, floatCard2 4.5s ease-in-out infinite, cardGlow 2s ease-in-out infinite;
+        }
+        @keyframes floatCard2 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-6px) rotate(-0.3deg); }
+            66% { transform: translateY(-2px) rotate(0.3deg); }
+        }
+        
+        .shipwreck-card {
+            background: linear-gradient(135deg, rgba(184,134,11,0.95), rgba(146,64,14,0.85), rgba(133,77,14,0.75), rgba(92,57,19,0.65), rgba(69,39,16,0.55));
+            border: 1px solid rgba(184,134,11,0.4);
+            animation: fadeInScale 1s ease-out 0.3s both, floatCard3 5s ease-in-out infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(184,134,11,0.2);
+        }
+        .shipwreck-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 40px rgba(184,134,11,0.4);
+            animation: fadeInScale 1s ease-out 0.3s both, floatCard3 5s ease-in-out infinite, cardGlow 2s ease-in-out infinite;
+        }
+        @keyframes floatCard3 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            20% { transform: translateY(-4px) rotate(0.4deg); }
+            40% { transform: translateY(-8px) rotate(-0.2deg); }
+            60% { transform: translateY(-3px) rotate(0.6deg); }
+            80% { transform: translateY(-6px) rotate(-0.4deg); }
+        }
+        
+        .singing-card {
+            background: linear-gradient(135deg, rgba(146,64,14,0.95), rgba(133,77,14,0.85), rgba(92,57,19,0.75), rgba(69,39,16,0.65), rgba(41,37,36,0.55));
+            border: 1px solid rgba(146,64,14,0.4);
+            animation: fadeInScale 1s ease-out 0.4s both, floatCard4 3.8s ease-in-out infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(146,64,14,0.2);
+        }
+        .singing-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 40px rgba(146,64,14,0.4);
+            animation: fadeInScale 1s ease-out 0.4s both, floatCard4 3.8s ease-in-out infinite, cardGlow 2s ease-in-out infinite;
+        }
+        @keyframes floatCard4 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            30% { transform: translateY(-7px) rotate(-0.5deg); }
+            70% { transform: translateY(-2px) rotate(0.3deg); }
+        }
+        
+        .painting-card {
+            background: linear-gradient(135deg, rgba(133,77,14,0.95), rgba(92,57,19,0.85), rgba(69,39,16,0.75), rgba(41,37,36,0.65), rgba(20,20,20,0.55));
+            border: 1px solid rgba(133,77,14,0.4);
+            animation: fadeInScale 1s ease-out 0.5s both, floatCard5 4.2s ease-in-out infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(133,77,14,0.2);
+        }
+        .painting-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 40px rgba(133,77,14,0.4);
+            animation: fadeInScale 1s ease-out 0.5s both, floatCard5 4.2s ease-in-out infinite, cardGlow 2s ease-in-out infinite;
+        }
+        @keyframes floatCard5 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(0.2deg); }
+            75% { transform: translateY(-8px) rotate(-0.3deg); }
+        }
+        
+        .photography-card {
+            background: linear-gradient(135deg, rgba(92,57,19,0.95), rgba(69,39,16,0.85), rgba(41,37,36,0.75), rgba(20,20,20,0.65), rgba(15,15,15,0.55));
+            border: 1px solid rgba(92,57,19,0.4);
+            animation: fadeInScale 1s ease-out 0.6s both, floatCard6 3.5s ease-in-out infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(92,57,19,0.2);
+        }
+        .photography-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 40px rgba(92,57,19,0.4);
+            animation: fadeInScale 1s ease-out 0.6s both, floatCard6 3.5s ease-in-out infinite, cardGlow 2s ease-in-out infinite;
+        }
+        @keyframes floatCard6 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            40% { transform: translateY(-6px) rotate(-0.4deg); }
+            80% { transform: translateY(-3px) rotate(0.2deg); }
+        }
+        
+        .mannequin-card {
+            background: linear-gradient(135deg, rgba(69,39,16,0.95), rgba(41,37,36,0.85), rgba(20,20,20,0.75), rgba(15,15,15,0.65), rgba(10,10,10,0.55));
+            border: 1px solid rgba(69,39,16,0.4);
+            animation: fadeInScale 1s ease-out 0.7s both, floatCard7 4.8s ease-in-out infinite;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(69,39,16,0.2);
+        }
+        .mannequin-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 40px rgba(69,39,16,0.4);
+            animation: fadeInScale 1s ease-out 0.7s both, floatCard7 4.8s ease-in-out infinite, cardGlow 2s ease-in-out infinite;
+        }
+        @keyframes floatCard7 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            20% { transform: translateY(-4px) rotate(0.3deg); }
+            50% { transform: translateY(-7px) rotate(-0.1deg); }
+            80% { transform: translateY(-2px) rotate(0.5deg); }
+        }
+        .registration-box {
+            animation: slideInUp 1.2s ease-out, glow-registration 4s ease-in-out infinite alternate;
+            background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(184,134,11,0.25), rgba(41,37,36,0.85), rgba(20,20,20,0.95));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,215,0,0.3);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 30px rgba(255,215,0,0.15);
+        }
+        .registration-card {
+            transition: all 0.4s ease;
+            animation: fadeInScale 1s ease-out;
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(133,77,14,0.3), rgba(41,37,36,0.8), rgba(15,15,15,0.9));
+            border: 1px solid rgba(255,215,0,0.25);
+        }
+        .registration-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.3);
+        }
+        .registration-card.fee-card {
+            animation: fadeInScale 1s ease-out 0.2s both;
+        }
+        .registration-card.lunch-card {
+            animation: fadeInScale 1s ease-out 0.4s both;
+        }
+        .registration-card.time-card {
+            animation: fadeInScale 1s ease-out 0.6s both;
+        }
+        .price-text {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 15px currentColor;
+        }
+        .warning-box {
+            animation: slideInLeft 1s ease-out 0.8s both;
+            background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(217,119,6,0.2));
+            border-left: 4px solid #f59e0b;
+            backdrop-filter: blur(10px);
+        }
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes glow-registration {
+            from { box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 30px rgba(255,215,0,0.15); }
+            to { box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 40px rgba(255,215,0,0.25); }
+        }
+        @keyframes fadeInScale {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes pulse-glow {
+            from { text-shadow: 0 0 15px currentColor; }
+            to { text-shadow: 0 0 25px currentColor, 0 0 35px currentColor; }
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes cardGlow {
+            0%, 100% { 
+                filter: brightness(1) saturate(1);
+                box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(255,215,0,0.2);
+            }
+            50% { 
+                filter: brightness(1.1) saturate(1.2);
+                box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 50px rgba(255,215,0,0.6);
+            }
+        }
+        .event-title-animate {
+            animation: titleGlow 3s ease-in-out infinite alternate;
+            text-shadow: 0 0 10px currentColor;
+        }
+        .event-subtitle-animate {
+            animation: subtitlePulse 4s ease-in-out infinite;
+        }
+        .event-list-animate li {
+            animation: listItemSlide 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        .event-list-animate li:nth-child(1) { animation-delay: 0.1s; }
+        .event-list-animate li:nth-child(2) { animation-delay: 0.2s; }
+        .event-list-animate li:nth-child(3) { animation-delay: 0.3s; }
+        .event-list-animate li:nth-child(4) { animation-delay: 0.4s; }
+        .event-list-animate li:nth-child(5) { animation-delay: 0.5s; }
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 10px currentColor; }
+            100% { text-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+        }
+        @keyframes subtitlePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        @keyframes listItemSlide {
+            0% { transform: translateX(-20px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        .church-presents-text {
+            animation: churchPresentsGlow 4s ease-in-out infinite alternate, fadeInUp 1.5s ease-out;
+            text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 25px rgba(255,215,0,0.6);
+            background: linear-gradient(45deg, #ffffff, #ffd700, #ffffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .inter-church-text {
+            animation: interChurchPulse 3s ease-in-out infinite, slideInFromRight 1.2s ease-out;
+            text-shadow: 0 0 20px rgba(255,255,255,0.9), 0 0 30px rgba(135,206,235,0.7);
+            background: linear-gradient(45deg, #87ceeb, #ffffff, #87ceeb);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .date-text-enhanced {
+            animation: dateGlow 3.5s ease-in-out infinite alternate, fadeInUp 1s ease-out 0.5s both;
+            background: linear-gradient(45deg, #ffffff, #ffd700, #ffffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 15px rgba(255,215,0,0.8);
+        }
+        .time-text-enhanced {
+            animation: timeFlicker 2.5s ease-in-out infinite, fadeInUp 1s ease-out 0.7s both;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255,215,0,0.8), 0 0 25px rgba(255,215,0,0.6);
+        }
+        .theme-verse-title {
+            animation: themeVersePulse 4s ease-in-out infinite, slideInFromTop 1.5s ease-out;
+            text-shadow: 0 0 20px rgba(255,255,255,0.9), 0 0 30px rgba(255,215,0,0.7);
+            background: linear-gradient(45deg, #ffd700, #ffffff, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @keyframes churchPresentsGlow {
+            0% { 
+                text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 25px rgba(255,215,0,0.6);
+                background-position: 0% 50%;
+            }
+            100% { 
+                text-shadow: 0 0 25px rgba(255,255,255,1), 0 0 35px rgba(255,215,0,0.9);
+                background-position: 100% 50%;
+            }
+        }
+        @keyframes interChurchPulse {
+            0%, 100% { 
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(255,255,255,0.9), 0 0 30px rgba(135,206,235,0.7);
+                background-position: 0% 50%;
+            }
+            50% { 
+                transform: scale(1.05);
+                text-shadow: 0 0 30px rgba(255,255,255,1), 0 0 40px rgba(135,206,235,1);
+                background-position: 100% 50%;
+            }
+        }
+        @keyframes dateGlow {
+            0% { 
+                text-shadow: 0 0 15px rgba(255,215,0,0.8);
+                background-position: 0% 50%;
+            }
+            100% { 
+                text-shadow: 0 0 25px rgba(255,215,0,1), 0 0 35px rgba(255,215,0,0.8);
+                background-position: 100% 50%;
+            }
+        }
+        @keyframes timeFlicker {
+            0%, 100% { 
+                text-shadow: 0 0 15px rgba(255,215,0,0.8), 0 0 25px rgba(255,215,0,0.6);
+                opacity: 1;
+            }
+            50% { 
+                text-shadow: 0 0 25px rgba(255,215,0,1), 0 0 35px rgba(255,215,0,0.9);
+                opacity: 0.9;
+            }
+        }
+        @keyframes themeVersePulse {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(255,255,255,0.9), 0 0 30px rgba(255,215,0,0.7);
+                background-position: 0% 50%;
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 30px rgba(255,255,255,1), 0 0 40px rgba(255,215,0,1);
+                background-position: 100% 50%;
+                transform: scale(1.03);
+            }
+        }
+        @keyframes slideInFromRight {
+            0% { transform: translateX(50px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideInFromTop {
+            0% { transform: translateY(-30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .section-divider { background: linear-gradient(90deg, transparent, #e5e7eb, transparent); }
+        .bg-image { 
+            background-image: url('https://i.ibb.co/ksx8gXPg/your-image.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed; 
+        }
+        .footer-title {
+            animation: footerTitleGlow 4s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(255,215,0,0.8), 0 0 30px rgba(255,215,0,0.6);
+            background: linear-gradient(45deg, #ffd700, #ffffff, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @keyframes footerTitleGlow {
+            0% { 
+                text-shadow: 0 0 20px rgba(255,215,0,0.8), 0 0 30px rgba(255,215,0,0.6);
+                background-position: 0% 50%;
+            }
+            100% { 
+                text-shadow: 0 0 30px rgba(255,215,0,1), 0 0 40px rgba(255,215,0,0.9);
+                background-position: 100% 50%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="relative text-white py-16 overflow-hidden bg-image">
+        <!-- Dark overlay for better text readability -->
+        <div class="absolute inset-0 bg-black/50"></div>
+        
+        <!-- Content overlay -->
+        <div class="relative z-10 container mx-auto px-6 text-center">
+            <p class="text-lg opacity-90 drop-shadow-md mb-6 church-presents-text title-font">CSI St. Pauls Church Chrompet presents</p>
+            <h1 class="text-5xl font-bold mb-4 drop-shadow-lg title-font challenge-title">CHALLENGE 2025</h1>
+            <p class="text-xl mb-2 drop-shadow-md inter-church-text title-font">Inter-Church Competition</p>
+            <div class="mt-8 flex justify-center">
+                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4 flex items-center space-x-4 border border-white/30 date-time-box">
+                    <svg class="w-10 h-10 text-white calendar-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                    </svg>
+                    <div>
+                        <p class="text-xl font-semibold date-text title-font">Thursday, October 2, 2025</p>
+                        <p class="text-lg time-text">9:00 AM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Theme Section -->
+    <section class="py-16 relative bg-image">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative z-10 container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6 title-font theme-verse-title">Theme Verse</h2>
+            <blockquote class="text-3xl italic max-w-4xl mx-auto verse-font mb-4">
+                "If the trumpet does not sound a clear call, who will get ready for battle?"
+            </blockquote>
+            <p class="text-xl text-yellow-200 mt-6 title-font font-semibold">1 Corinthians 14:8</p>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="py-16 relative bg-image">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-white mb-12 title-font">Competition Events</h2>
+            
+            <!-- Play Today -->
+            <div class="event-card play-today-card rounded-lg shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-yellow-100 mb-4 event-title-animate">🎭 Play Today</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2">Event Details:</h4>
+                        <ul class="text-yellow-100 space-y-1">
+                            <li>• Act out a Bible incident based on current situation</li>
+                            <li>• Bible incident given on the spot</li>
+                            <li>• Minimum 6 team members required</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2">Time Allocation:</h4>
+                        <ul class="text-yellow-100 space-y-1">
+                            <li>• Preparation: 10 minutes</li>
+                            <li>• Performance: 5 minutes</li>
+                        </ul>
+                        <div class="mt-4 p-3 bg-red-900/50 border border-red-600 rounded">
+                            <p class="text-red-300 text-sm">⚠️ Movie dialogue and offensive words result in negative marking</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bible Quiz -->
+            <div class="event-card bible-quiz-card rounded-lg shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-yellow-100 mb-4 event-title-animate">📖 Bible Quiz</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2 event-subtitle-animate">Team Structure:</h4>
+                        <ul class="text-yellow-100 space-y-1 event-list-animate">
+                            <li>• One team of 3 members per church</li>
+                            <li>• Written preliminary round</li>
+                            <li>• Top 6 teams advance to finals</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2 event-subtitle-animate">Question Sources:</h4>
+                        <ul class="text-yellow-100 space-y-1 event-list-animate">
+                            <li>• Preliminary: Book of Acts</li>
+                            <li>• Finals: Entire Bible</li>
+                            <li>• English questions: NIV version</li>
+                            <li>• Finals have subsequent rounds</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipwreck -->
+            <div class="event-card shipwreck-card rounded-lg shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-yellow-100 mb-4 event-title-animate">⚓ Shipwreck</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2">Event Format:</h4>
+                        <ul class="text-yellow-100 space-y-1">
+                            <li>• Single-participant event</li>
+                            <li>• Bible characters assigned on the spot</li>
+                            <li>• 5 minutes preparation time</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2">Performance Time:</h4>
+                        <ul class="text-yellow-100 space-y-1">
+                            <li>• Presentation: 3 minutes</li>
+                            <li>• Judges' questions: 2 minutes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Singing and Instrumental -->
+            <div class="event-card singing-card rounded-lg shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-yellow-200 mb-4">🎵 Singing & Instrumental</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2">Time Allocation (9 min total):</h4>
+                        <ul class="text-yellow-100 space-y-1">
+                            <li>• Sound check: 2 minutes</li>
+                            <li>• Singing: 5 minutes</li>
+                            <li>• Instrumental: 2 minutes</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2">Singing Rules:</h4>
+                        <ul class="text-yellow-100 space-y-1">
+                            <li>• Minimum 5 singers (excluding musicians)</li>
+                            <li>• Original composition based on theme</li>
+                            <li>• Instrumental must be after singing</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-yellow-200 mb-2">Instrumental Rules:</h4>
+                        <ul class="text-yellow-100 space-y-1">
+                            <li>• Only Tamil Kristhuva Keerthanai songs</li>
+                            <li>• Minimum 2 instrumentalists per team</li>
+                            <li>• No Puthelurchi or independent songs</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-yellow-900/50 border border-yellow-600 rounded">
+                    <p class="text-yellow-300 text-sm">⚠️ Auto-rhythm usage results in negative marks</p>
+                </div>
+                <div class="mt-4">
+                    <h4 class="font-semibold text-yellow-200 mb-2">Provided Instruments:</h4>
+                    <p class="text-yellow-100">Keyboard, Electric Guitar, Acoustic Guitar, Bass Guitar, Acoustic Drum Kit</p>
+                </div>
+            </div>
+
+            <!-- Painting -->
+            <div class="event-card painting-card rounded-lg shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-yellow-100 mb-4">🎨 Painting</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-yellow-100 mb-2">Team & Time:</h4>
+                        <ul class="text-yellow-50 space-y-1">
+                            <li>• 2 members per team</li>
+                            <li>• Total duration: 1 hour 30 minutes</li>
+                            <li>• Preparation: 15 minutes</li>
+                            <li>• Painting: 1 hour 15 minutes</li>
+                            <li>• Topic announced on the spot</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-yellow-100 mb-2">Rules & Materials:</h4>
+                        <ul class="text-yellow-50 space-y-1">
+                            <li>• Only 4 colors allowed (mixing permitted)</li>
+                            <li>• Only fingers for painting (no brushes)</li>
+                            <li>• One black marker for outlining only</li>
+                            <li>• Bring your own painting materials</li>
+                            <li>• Painting boards provided</li>
+                        </ul>
+                        <div class="mt-3 p-2 bg-red-900/50 border border-red-600 rounded">
+                            <p class="text-red-300 text-sm">⚠️ No mobile phones, tracing, or external references</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photography -->
+            <div class="event-card photography-card rounded-lg shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-yellow-50 mb-4">📸 Photography</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-yellow-50 mb-2">Event Details:</h4>
+                        <ul class="text-gray-200 space-y-1">
+                            <li>• Single entry per church</li>
+                            <li>• Topic given on the spot</li>
+                            <li>• Duration: 1 hour</li>
+                            <li>• Any device can be used</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-yellow-50 mb-2">Requirements:</h4>
+                        <ul class="text-gray-200 space-y-1">
+                            <li>• Photos must be taken inside church premises</li>
+                            <li>• Explanation of photograph required</li>
+                        </ul>
+                        <div class="mt-3 p-2 bg-red-900/50 border border-red-600 rounded">
+                            <p class="text-red-300 text-sm">⚠️ Editing is strictly prohibited</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mannequin -->
+            <div class="event-card mannequin-card rounded-lg shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-4">🎬 Mannequin</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-white mb-2">Video Requirements:</h4>
+                        <ul class="text-gray-200 space-y-1">
+                            <li>• Based on a Bible incident</li>
+                            <li>• Maximum 4 minutes duration</li>
+                            <li>• Single shoot (no cutting/editing)</li>
+                            <li>• Audio clip must play throughout</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-2">Performance Rules:</h4>
+                        <ul class="text-gray-200 space-y-1">
+                            <li>• Actors must stand still without moving</li>
+                            <li>• More stable shoot increases winning chances</li>
+                            <li>• Must maintain position until video ends</li>
+                        </ul>
+                        <div class="mt-3 p-2 bg-red-900/50 border border-red-600 rounded">
+                            <p class="text-red-300 text-sm">⚠️ Exceeding 4 minutes results in negative marks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Info -->
+    <section class="py-12 relative bg-image">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 container mx-auto px-6">
+            <div class="registration-box rounded-xl p-8 max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center text-white mb-8">Registration Information</h2>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div class="registration-card fee-card rounded-xl p-6">
+                        <h3 class="text-xl font-semibold text-yellow-200 mb-2">Registration Fee</h3>
+                        <p class="text-3xl font-bold text-yellow-100 price-text">₹1,000</p>
+                        <p class="text-yellow-300">per church</p>
+                    </div>
+                    <div class="registration-card lunch-card rounded-xl p-6">
+                        <h3 class="text-xl font-semibold text-yellow-200 mb-2">Lunch</h3>
+                        <p class="text-3xl font-bold text-yellow-100 price-text">₹100</p>
+                        <p class="text-yellow-300">per person</p>
+                    </div>
+                    <div class="registration-card time-card rounded-xl p-6">
+                        <h3 class="text-xl font-semibold text-yellow-200 mb-2">Registration Time</h3>
+                        <p class="text-3xl font-bold text-yellow-100 price-text">9:00 AM</p>
+                        <p class="text-yellow-300">on event day</p>
+                    </div>
+                </div>
+                <div class="mt-8 p-4 warning-box rounded-lg">
+                    <p class="text-yellow-100 font-semibold">⚠️ Important: Confirm your participation by phone one week before the event</p>
+                </div>
+                
+                <!-- Registration Button -->
+                <div class="text-center mt-12">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdXznk997dCJXMDQsWM6z-N2639TiwpOnk5WT3sLeGzBGqYbQ/viewform" 
+                       target="_blank" 
+                       class="inline-block bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 px-12 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        🚀 Register Now
+                    </a>
+                    <p class="text-gray-300 mt-4">Click to fill the registration form</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- General Rules -->
+    <section class="py-12 relative bg-image">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 container mx-auto px-6">
+            <div class="bg-gradient-to-br from-amber-900/90 via-yellow-800/90 to-orange-900/90 backdrop-blur-sm rounded-lg shadow-lg p-8 max-w-6xl mx-auto border border-yellow-600/50">
+                <h2 class="text-3xl font-bold text-center text-yellow-100 mb-8">⚠️ General Rules & Information</h2>
+                
+                <!-- Event Schedule -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-yellow-200 mb-4">⏰ Event Schedule</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-yellow-400 font-bold">•</span>
+                            <p class="text-yellow-100">Participants for Bible Quiz, Painting, Shipwreck, Play Today, and Photography must be present by <strong>9:30 AM</strong></p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-yellow-400 font-bold">•</span>
+                            <p class="text-yellow-100">Bible Quiz, Painting, Shipwreck, Play Today, and Photography will happen <strong>simultaneously</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rules & Penalties -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-yellow-200 mb-4">⚖️ Rules & Penalties</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-yellow-400 font-bold">•</span>
+                            <p class="text-yellow-100">Teams will receive <strong>negative marks</strong> if they exceed the time limit</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-yellow-400 font-bold">•</span>
+                            <p class="text-yellow-100">Not following the rules of an event will lead to <strong>negative marks</strong></p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-yellow-400 font-bold">•</span>
+                            <p class="text-yellow-100">The <strong>judges' decision is final</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Important Notice -->
+                <div class="bg-red-900/50 border border-red-600 rounded-lg p-4">
+                    <h4 class="text-red-300 font-bold mb-2">🚨 Important Notice</h4>
+                    <p class="text-red-200">All participants must adhere strictly to the event rules and time limits. Late arrivals and rule violations will result in penalties that may affect your final scores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 text-white relative bg-image">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-12 title-font">Contact Information</h2>
+                
+                <!-- Location Box -->
+                <div class="bg-gradient-to-br from-amber-900/90 via-yellow-800/90 to-orange-900/90 backdrop-blur-sm rounded-lg shadow-lg p-8 max-w-4xl mx-auto border border-yellow-600/50 mb-8">
+                    <h3 class="text-2xl font-bold mb-6 text-yellow-100">📍 Venue Location</h3>
+                    <div class="text-center">
+                        <a href="https://share.google/9zz0L1AgmlkrkpAkL" 
+                           target="_blank" 
+                           class="inline-block text-yellow-100 bg-yellow-800/30 p-6 rounded-lg hover:bg-yellow-700/40 transition-colors border border-yellow-600/30">
+                            📍 CSI St. Paul's Church, Chromepet Pastorate
+                            <br><span class="text-yellow-200 text-sm">5th Cross St, New Colony, Chromepet, Chennai, Tamil Nadu 600044</span>
+                            <br><span class="text-yellow-300 text-xs font-semibold">Click for directions →</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Details and Officials -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Contact Details -->
+                    <div class="bg-gradient-to-br from-amber-900/90 via-yellow-800/90 to-orange-900/90 backdrop-blur-sm rounded-lg shadow-lg p-8 border border-yellow-600/50">
+                        <h3 class="text-2xl font-bold mb-6 text-yellow-100">📞 Contact Details</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 p-3 bg-yellow-800/30 rounded-lg border border-yellow-600/30">
+                                <span class="text-yellow-200 font-semibold">Simon:</span>
+                                <a href="tel:+919884328563" class="text-yellow-100 hover:text-yellow-300 transition-colors">98843 28563</a>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-yellow-800/30 rounded-lg border border-yellow-600/30">
+                                <span class="text-yellow-200 font-semibold">Bennet:</span>
+                                <a href="tel:+919840416474" class="text-yellow-100 hover:text-yellow-300 transition-colors">98404 16474</a>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-yellow-800/30 rounded-lg border border-yellow-600/30">
+                                <span class="text-yellow-200 font-semibold">Noah:</span>
+                                <a href="tel:+919941673730" class="text-yellow-100 hover:text-yellow-300 transition-colors">99416 73730</a>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-yellow-800/30 rounded-lg border border-yellow-600/30">
+                                <span class="text-yellow-200 font-semibold">Venish:</span>
+                                <a href="tel:+919551249490" class="text-yellow-100 hover:text-yellow-300 transition-colors">95512 49490</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Officials -->
+                    <div class="bg-gradient-to-br from-amber-900/90 via-yellow-800/90 to-orange-900/90 backdrop-blur-sm rounded-lg shadow-lg p-8 border border-yellow-600/50">
+                        <h3 class="text-2xl font-bold mb-6 text-yellow-100">👥 Officials</h3>
+                        <div class="space-y-4">
+                            <div class="bg-yellow-800/30 p-4 rounded-lg border border-yellow-600/30">
+                                <p class="text-yellow-100 font-semibold">Rev. Fredrick Charles Dhanapandian</p>
+                                <p class="text-yellow-200 text-sm">Chairman & Presbyter in charge</p>
+                            </div>
+                            <div class="bg-yellow-800/30 p-4 rounded-lg border border-yellow-600/30">
+                                <p class="text-yellow-100 font-semibold">Mr. J. Antony Raj</p>
+                                <p class="text-yellow-200 text-sm">Secretary</p>
+                            </div>
+                            <div class="bg-yellow-800/30 p-4 rounded-lg border border-yellow-600/30">
+                                <p class="text-yellow-100 font-semibold">Mr. T. Jabaraj Thomas</p>
+                                <p class="text-yellow-200 text-sm">Treasurer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative text-white py-12 bg-gradient-to-t from-black via-gray-900/95 to-gray-800/90">
+        <div class="container mx-auto px-6">
+            <!-- Instagram Link -->
+            <div class="text-center mb-8">
+                <a href="https://www.instagram.com/stpauls_youthfellowship/?igsh=MWM2enJwamhnM3VvcA%3D%3D" 
+                   target="_blank" 
+                   class="inline-flex items-center space-x-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-4 px-8 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    <span class="text-2xl">📷</span>
+                    <span>Follow us on Instagram</span>
+                </a>
+            </div>
+            
+            <!-- Bottom Section -->
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-300">
+                    Presented with ❤️ by 
+                    <span class="text-xl font-bold text-yellow-200 title-font mx-2">CSI St. Pauls Youth Fellowship</span>
+                    <span class="text-sm text-gray-500">© 2025 Challenge 2025. All rights reserved.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add smooth scrolling for better user experience
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add registration button functionality
+        document.querySelector('button').addEventListener('click', function() {
+            alert('Registration form would open here. Please contact Youth Fellowship19 for registration details.');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b93407c3239373',t:'MTc1NDU5NTE4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
